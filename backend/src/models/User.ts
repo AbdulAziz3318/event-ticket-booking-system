@@ -1,21 +1,14 @@
-import mongoose, { Document, Schema } from "mongoose";
 
-export interface IUser extends Document {
-  name: string;
-  email: string;
-  password: string;
-  role: "USER" | "ADMIN";
-  createdAt: Date;
-  updatedAt: Date;
-}
+import mongoose, { Schema } from "mongoose";
 
-const userSchema = new Schema<IUser>(
+const userSchema = new Schema(
   {
     name: {
       type: String,
       required: [true, "Name is required"],
-      trim: true,
+      trim: true
     },
+
     email: {
       type: String,
       required: [true, "Email is required"],
@@ -24,25 +17,27 @@ const userSchema = new Schema<IUser>(
       trim: true,
       match: [
         /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-        "Please enter a valid email address",
-      ],
+        "Please provide a valid email address"
+      ]
     },
+
     password: {
       type: String,
       required: [true, "Password is required"],
-      minlength: [8, "Password must contain at least 8 characters"],
+      minlength: [8, "Password must contain at least 8 characters"]
     },
+
     role: {
       type: String,
       enum: ["USER", "ADMIN"],
-      default: "USER",
-    },
+      default: "USER"
+    }
   },
   {
-    timestamps: true,
+    timestamps: true
   }
 );
 
-const User = mongoose.model<IUser>("User", userSchema);
+const User = mongoose.model("User", userSchema);
 
 export default User;
