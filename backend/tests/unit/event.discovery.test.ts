@@ -25,6 +25,10 @@ describe("Event discovery service", () => {
     (Event.countDocuments as jest.Mock).mockResolvedValue(0);
   });
 
+  afterEach(() => {
+    jest.useRealTimers();
+  });
+
   it("returns upcoming events by default", async () => {
     await discoverEvents({});
 
@@ -32,6 +36,19 @@ describe("Event discovery service", () => {
       expect.objectContaining({
         eventDate: expect.any(Object)
       })
+    );
+  });
+
+  it("includes events dated today even after midnight", async () => {
+    jest.useFakeTimers().setSystemTime(
+      new Date("2027-07-12T15:00:00.000Z")
+    );
+
+    await discoverEvents({});
+
+    const filter = (Event.find as jest.Mock).mock.calls[0][0];
+    expect(filter.eventDate.$gte).toEqual(
+      new Date("2027-07-12T00:00:00.000Z")
     );
   });
 

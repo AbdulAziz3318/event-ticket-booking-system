@@ -148,9 +148,10 @@ export const discoverEvents = async (input: DiscoverEventsInput) => {
     throw new Error("Limit must be between 1 and 100");
   }
 
-  const now = new Date();
+  const today = new Date();
+  today.setUTCHours(0, 0, 0, 0);
   const filter: Record<string, any> = {
-    eventDate: { $gte: now }
+    eventDate: { $gte: today }
   };
 
   if (input.search?.trim()) {
@@ -189,7 +190,7 @@ export const discoverEvents = async (input: DiscoverEventsInput) => {
     }
 
     filter.eventDate.$gte =
-      fromDate > now ? fromDate : now;
+      fromDate > today ? fromDate : today;
   }
 
   if (input.toDate) {
