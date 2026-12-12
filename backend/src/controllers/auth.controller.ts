@@ -1,8 +1,16 @@
 
 import { Request, Response } from "express";
 import { ZodError } from "zod";
-import { registerSchema } from "../validators/auth.validator";
-import { registerUser } from "../services/auth.service";
+
+import {
+  registerSchema,
+  loginSchema
+} from "../validators/auth.validator";
+
+import {
+  registerUser,
+  loginUser
+} from "../services/auth.service";
 
 export const register = async (req: Request, res: Response) => {
   try {
@@ -20,10 +28,7 @@ export const register = async (req: Request, res: Response) => {
       return res.status(400).json({
         success: false,
         message: "Validation failed",
-        errors: error.issues.map((issue) => ({
-          field: issue.path.join("."),
-          message: issue.message
-        }))
+        issues: error.issues
       });
     }
 
@@ -38,6 +43,45 @@ export const register = async (req: Request, res: Response) => {
     }
 
     console.error("Registration error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Internal server error"
+    });
+  }
+};
+
+export const login = async (req: Request, res: Response) => {
+  try {
+    const validatedData = loginSchema.parse(req.body);
+
+    const result = await loginUser(validatedData);
+
+    return res.status(200).json({
+      success: true,
+      message: "Login successful",
+      data: result
+    });
+  } catch (error) {
+    if (error instanceof ZodError) {
+      return res.status(400).json({
+        success: false,
+        message: "Validation failed",
+        issues: error.issues
+      });
+    }
+
+    if (
+      error instanceof Error &&
+      error.message === "Invalid email or password"
+    ) {
+      return res.status(401).json({
+        success: false,
+        message: "Invalid email or password"
+      });
+    }
+
+    console.error("Login error:", error);
 
     return res.status(500).json({
       success: false,
