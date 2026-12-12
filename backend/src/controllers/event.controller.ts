@@ -11,10 +11,10 @@ import {
   EventCodeConflictError,
   EventNotFoundError,
   EventSeatReductionError,
-  getAllEvents as getAllEventsService,
   getEventById as getEventByIdService,
   InvalidEventIdError,
-  updateEvent as updateEventService
+  updateEvent as updateEventService,
+  discoverEvents,
 } from "../services/event.service";
 
 const getEventId = (req: Request): string => {
@@ -79,11 +79,53 @@ export const createEvent = async (req: Request, res: Response) => {
   }
 };
 
-export const getAllEvents = async (_req: Request, res: Response) => {
+export const getAllEvents = async (req: Request, res: Response) => {
   try {
-    const events = await getAllEventsService();
-    return res.status(200).json({ success: true, data: events });
+    const result = await discoverEvents({
+      search: typeof req.query.search === "string"
+        ? req.query.search : undefined,
+
+      category: typeof req.query.category === "string"
+        ? req.query.category : undefined,
+
+      city: typeof req.query.city === "string"
+        ? req.query.city : undefined,
+
+      fromDate: typeof req.query.fromDate === "string"
+        ? req.query.fromDate : undefined,
+
+      toDate: typeof req.query.toDate === "string"
+        ? req.query.toDate : undefined,
+
+      page: req.query.page === undefined
+        ? undefined : Number(req.query.page),
+
+      limit: req.query.limit === undefined
+        ? undefined : Number(req.query.limit)
+    });
+
+    return res.status(200).json({
+      success: true,
+      data: result.events,
+      pagination: result.pagination
+    });
   } catch (error) {
+    if (
+      error instanceof Error &&
+      [
+        "Page must be a positive integer",
+        "Limit must be between 1 and 100",
+        "Invalid fromDate",
+        "Invalid toDate",
+        "fromDate cannot be later than toDate"
+      ].includes(error.message)
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: error.message
+      });
+    }
+
     return handleEventError(error, res);
   }
 };

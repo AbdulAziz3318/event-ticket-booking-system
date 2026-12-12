@@ -6,7 +6,7 @@ import {
   deleteEvent,
   EventCodeConflictError,
   EventNotFoundError,
-  getAllEvents,
+  discoverEvents,
   getEventById,
   InvalidEventIdError,
   updateEvent
@@ -14,10 +14,12 @@ import {
 
 jest.mock("../../src/services/event.service", () => {
   const actual = jest.requireActual("../../src/services/event.service");
+
   return {
     ...actual,
     createEvent: jest.fn(),
     deleteEvent: jest.fn(),
+    discoverEvents: jest.fn(),
     getAllEvents: jest.fn(),
     getEventById: jest.fn(),
     updateEvent: jest.fn()
@@ -60,8 +62,15 @@ beforeEach(() => {
 
 describe("Event routes", () => {
   it("allows public users to list and view events", async () => {
-    (getAllEvents as jest.Mock).mockResolvedValue([{ _id: eventId }]);
-    (getEventById as jest.Mock).mockResolvedValue({ _id: eventId });
+(discoverEvents as jest.Mock).mockResolvedValue({
+  events: [{ _id: eventId }],
+  pagination: {
+    total: 1,
+    currentPage: 1,
+    limit: 10,
+    totalPages: 1
+  }
+});    (getEventById as jest.Mock).mockResolvedValue({ _id: eventId });
 
     const listResponse = await request(app).get("/api/events");
     const detailResponse = await request(app).get(`/api/events/${eventId}`);
