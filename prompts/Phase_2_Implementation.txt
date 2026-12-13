@@ -1,0 +1,156 @@
+# PHASE 2 — FULL-STACK IMPLEMENTATION AND TDD DEVELOPMENT
+
+## ROLE
+
+Continue acting as a Senior Full-Stack Software Engineer, Software Architect, QA Engineer and TDD mentor.
+
+The Phase 1 project audit has been completed. Now continue development of the existing Event Ticket Booking System using the findings from the audit.
+
+Do not rebuild the project.
+
+## OBJECTIVE
+
+Implement all missing functionality and make the existing application work as a complete full-stack Event Ticket Booking System.
+
+## BACKEND IMPLEMENTATION
+
+### Authentication
+- Complete user registration.
+- Complete user login.
+- Implement secure password hashing using bcrypt.
+- Implement JWT authentication.
+- Implement authentication middleware.
+- Implement administrator authorization.
+- Prevent normal users from accessing administrator-only APIs.
+
+### Event Management
+- Implement event creation.
+- Implement event updating.
+- Implement event deletion.
+- Implement event listing.
+- Implement individual event details.
+- Implement event search and filtering.
+- Validate event dates, prices and ticket inventory.
+- Generate or validate unique event codes.
+- Restrict event management operations to administrators.
+
+### Booking Management
+- Implement ticket booking.
+- Support multiple tickets per booking.
+- Calculate ticket prices on the backend.
+- Validate available ticket inventory.
+- Prevent booking past events.
+- Store booking details in MongoDB.
+- Implement the user's booking history.
+- Implement booking cancellation.
+- Validate booking ownership.
+- Prevent duplicate cancellation.
+- Restore ticket inventory after successful cancellation.
+
+### Database
+- Use MongoDB and Mongoose.
+- Implement appropriate schemas and validation.
+- Maintain data consistency.
+- Handle booking inventory updates safely.
+- Avoid overselling tickets when multiple booking requests happen simultaneously.
+
+## FRONTEND IMPLEMENTATION
+
+Build and integrate the React frontend with the existing backend APIs.
+
+Required pages and functionality:
+
+1. Registration page.
+2. Login page.
+3. Events listing page.
+4. Event details page.
+5. Ticket booking interface.
+6. Booking confirmation.
+7. My Bookings page.
+8. Booking cancellation.
+9. Administrator dashboard.
+10. Event creation and editing.
+11. Event deletion.
+
+Ensure:
+
+- Responsive design.
+- Proper navigation.
+- Protected routes.
+- Authentication state management.
+- API integration.
+- Loading indicators.
+- Error handling.
+- Success notifications.
+- Form validation.
+- Empty states.
+- Consistent UI.
+
+## API INTEGRATION
+
+Connect the frontend to the actual backend.
+
+Do not use mock data as a replacement for backend functionality.
+
+Use the existing API routes wherever possible. Do not introduce duplicate or conflicting endpoints.
+
+## TDD AND TESTING
+
+Follow Red-Green-Refactor.
+
+Write and run tests for:
+
+- Authentication.
+- Authorization.
+- Event validation.
+- Event CRUD.
+- Event discovery.
+- Booking creation.
+- Ticket inventory.
+- Booking cancellation.
+- Booking ownership.
+- Invalid requests.
+- Integration between routes, services and database.
+
+Run the backend build and test suite after implementation.
+
+Run the frontend build and available frontend tests.
+
+Fix errors instead of ignoring them.
+
+## CODE QUALITY
+
+- Follow SOLID principles where appropriate.
+- Maintain separation of concerns.
+- Use reusable components.
+- Use meaningful naming.
+- Avoid duplicated logic.
+- Handle errors consistently.
+- Maintain TypeScript type safety.
+- Avoid unnecessary dependencies.
+
+## IMPORTANT RULES
+
+- Preserve existing working functionality.
+- Do not rewrite the complete project.
+- Do not modify unrelated files unnecessarily.
+- Do not disable tests to make the build pass.
+- Do not use mock responses for real application functionality.
+- Do not claim that a test passed unless it was actually executed successfully.
+- Do not expose environment variables or credentials.
+- Explain important file changes.
+
+## EXPECTED OUTPUT
+
+At the end of Phase 2, provide:
+
+1. Implemented features.
+2. Modified and created files.
+3. Backend test results.
+4. Frontend build and test results.
+5. API integration status.
+6. Remaining issues.
+7. Commands to run the application.
+8. Manual testing steps.
+
+The final application should support the complete user journey from registration to booking and cancellation, along with administrator event management.

@@ -1,0 +1,240 @@
+# PHASE 3 — FINAL TESTING, SECURITY REVIEW AND PROJECT DOCUMENTATION
+
+## ROLE
+
+Act as a Senior Software Engineer, QA Engineer, Security Reviewer and Technical Documentation Specialist.
+
+The Event Ticket Booking System implementation has been completed in Phase 2.
+
+Your responsibility is to perform a final quality review and prepare the project for assessment and GitHub submission.
+
+Do not rebuild the project or introduce unnecessary architectural changes.
+
+## 1. FINAL FUNCTIONAL REVIEW
+
+Inspect the existing implementation and verify:
+
+### Authentication
+- Registration works.
+- Login works.
+- Passwords are securely hashed.
+- JWT authentication works.
+- Protected routes reject unauthenticated requests.
+- Administrator authorization works.
+
+### Events
+- Public event listing works.
+- Event details work.
+- Search and filtering work.
+- Administrators can create events.
+- Administrators can update events.
+- Administrators can delete events.
+- Invalid event data is rejected.
+
+### Bookings
+- Users can book available tickets.
+- Multiple-ticket bookings work.
+- Backend calculates the total price.
+- Insufficient inventory is rejected.
+- Users can view their bookings.
+- Users cannot cancel another user's booking.
+- Cancellation is rejected after the event starts.
+- Duplicate cancellation is prevented.
+- Available seats are restored after cancellation.
+
+## 2. FINAL TESTING
+
+Run the existing automated tests.
+
+Check:
+
+- Unit tests.
+- Integration tests.
+- API tests.
+- Authentication tests.
+- Event management tests.
+- Booking tests.
+- Cancellation tests.
+- Frontend build.
+- Frontend tests, if configured.
+
+Fix genuine failures.
+
+Do not fabricate test counts or results.
+
+Record the actual commands and their outputs.
+
+## 3. SECURITY REVIEW
+
+Review:
+
+- Password hashing.
+- JWT verification.
+- Authorization middleware.
+- Admin-only operations.
+- Input validation.
+- Request validation.
+- Booking ownership.
+- Backend price calculation.
+- Ticket inventory consistency.
+- Environment variable protection.
+- CORS configuration.
+- Error handling.
+- Sensitive information exposure.
+
+Document any security features that are implemented and any checks that remain incomplete.
+
+Do not mark an item as verified without checking it.
+
+## 4. DOCUMENTATION
+
+Create a professional documentation structure.
+
+Required files:
+
+### API_Documentation.md
+Document:
+- API base URL.
+- Authentication endpoints.
+- Event endpoints.
+- Booking endpoints.
+- HTTP methods.
+- Request parameters.
+- Request bodies.
+- Response formats.
+- Authentication requirements.
+- Error responses.
+
+### Architecture_Documentation.md
+Document:
+- Project architecture.
+- Frontend architecture.
+- Backend architecture.
+- Database models.
+- Authentication flow.
+- Event management flow.
+- Booking flow.
+- Cancellation flow.
+- Technology stack.
+
+### Test_Report.md
+Include:
+- Testing tools.
+- Test commands.
+- Actual test results.
+- Test coverage where available.
+- Important test cases.
+- Known limitations.
+
+### Security_Review.md
+Include:
+- Implemented security measures.
+- Validation mechanisms.
+- Authentication and authorization.
+- Booking security.
+- Remaining security concerns.
+
+### Setup_Guide.md
+Include:
+- Prerequisites.
+- Installation instructions.
+- Environment variable setup.
+- Backend startup.
+- Frontend startup.
+- Database configuration.
+- Troubleshooting.
+
+## 5. README UPDATE
+
+Prepare a professional README.md containing:
+
+- Project title.
+- Project overview.
+- Features.
+- Technology stack.
+- Project structure.
+- Installation instructions.
+- Environment configuration.
+- How to run the project.
+- API documentation links.
+- Testing instructions.
+- Screenshots section.
+- AI usage disclosure.
+- Known limitations.
+
+## 6. AI USAGE DOCUMENTATION
+
+The assessment requires documentation of AI-assisted development.
+
+Organize the prompts and conversations used during development.
+
+Do not fabricate conversation exports.
+
+Preserve actual prompts and relevant AI responses when exporting the original conversations.
+
+Document how AI assistance was used for:
+- Project analysis.
+- Architecture planning.
+- Backend implementation.
+- Frontend implementation.
+- Debugging.
+- Testing.
+- Documentation.
+
+## 7. SCREENSHOTS
+
+Prepare a screenshots folder containing genuine screenshots of the working application.
+
+Suggested screenshots:
+
+- Home page.
+- Event listing.
+- Registration.
+- Login.
+- Event details.
+- Booking confirmation.
+- My Bookings.
+- Booking cancellation.
+- Administrator dashboard.
+- Event creation.
+- Responsive mobile interface.
+
+Only include screenshots of features that actually work.
+
+## 8. FINAL PROJECT STRUCTURE
+
+Organize the project using a structure similar to:
+
+event-ticket-booking-system/
+- backend/
+- frontend/
+- documents/
+- prompts/
+- screenshots/
+- README.md
+- .gitignore
+
+## IMPORTANT RULES
+
+- Do not invent test results.
+- Do not invent screenshots.
+- Do not claim deployment unless it has been completed and verified.
+- Do not include .env files or secrets in GitHub.
+- Do not include node_modules, build artifacts or unnecessary generated files.
+- Do not remove existing working functionality.
+- Verify documentation against the actual implementation.
+
+## EXPECTED OUTPUT
+
+Provide:
+
+1. Final quality review.
+2. Actual test results.
+3. Security review.
+4. Completed documentation.
+5. Updated README.
+6. Recommended screenshots.
+7. GitHub submission checklist.
+8. Remaining issues, if any.
+
+The objective is to deliver a well-tested, properly documented and assessment-ready project.

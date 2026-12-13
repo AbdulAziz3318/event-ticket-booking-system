@@ -1,0 +1,235 @@
+# ChatGPT Prompt History — Event Ticket Booking System
+
+This document records the prompts and instructions used during the development, debugging, testing and UI enhancement of the Event Ticket Booking System with ChatGPT assistance.
+
+The prompts are arranged chronologically to demonstrate the development workflow and the use of AI assistance throughout the project.
+
+---
+
+## Phase 1 — Authentication and Backend Development
+
+### Prompt 01 — Authentication and Authorization Module
+
+**Date:** During initial backend development
+
+**Prompt:**
+
+"Continue my existing Event Ticket Booking System project. Complete and verify the authentication and authorization module."
+
+**Requirements provided:**
+- Use Express and TypeScript.
+- Use MongoDB for database management.
+- Implement JWT authentication.
+- Use Zod for validation.
+- Use Jest and Supertest for testing.
+- Verify user registration and login.
+- Verify authentication middleware.
+- Verify role-based authorization.
+- Ensure secure password handling.
+- Run tests and verify the backend build.
+- Continue the existing project without rebuilding it from scratch.
+
+### Prompt 02 — Event Management Backend Module
+
+**Date:** During backend development
+
+**Prompt:**
+
+"Continue the existing Event Ticket Booking System. Implement the complete Event Management backend module."
+
+**Requirements provided:**
+- Implement the Event model.
+- Implement event validation.
+- Implement event CRUD endpoints.
+- Restrict event management operations to ADMIN users.
+- Include booking-seat safeguards.
+- Write and execute relevant tests.
+- Verify the backend build.
+- Do not implement the frontend at this stage.
+
+### Prompt 03 — Continue Development
+
+**Prompt:**
+
+"start where you stop"
+
+**Objective:**
+
+Continue the implementation from the previous development stage without restarting or rebuilding completed functionality.
+
+---
+
+## Phase 2 — Frontend Integration and Bug Fixes
+
+### Prompt 04 — Events Not Displaying in the UI
+
+**Prompt:**
+
+"the events are created in the admin dashboard but they are not displaying in the ui make changes to display them in the ui"
+
+**Objective:**
+
+Investigate the connection between the backend event management APIs and the frontend event listing. Fix the issue preventing created events from appearing in the user interface.
+
+### Prompt 05 — Resolve Frontend Connection Errors
+
+**Prompt:**
+
+"correct all these errors"
+
+**Context:**
+
+This request followed the submission of browser console errors showing API requests failing with:
+
+`ERR_CONNECTION_REFUSED`
+
+**Objective:**
+
+Investigate the frontend-to-backend connection, identify the cause of the API request failures and correct the configuration or implementation responsible.
+
+### Prompt 06 — Ticket Booking Functionality
+
+**Prompt:**
+
+"when i login in user account and entering book now and no. of tickets the tickets are not booking correct it"
+
+**Objective:**
+
+Fix the ticket booking functionality for authenticated users. Verify that:
+- Users can select the number of tickets.
+- Booking requests reach the backend.
+- Ticket availability is validated.
+- The correct total price is calculated.
+- Successful bookings are saved.
+- Booking errors are handled properly.
+
+---
+
+## Phase 3 — User Interface and Experience Improvements
+
+### Prompt 07 — Admin and User Dashboard Redesign
+
+**Prompt:**
+
+"change the ui for both admin and user page because the pages are not looking nice change the entire functionality and ui that look more professional and clean looking"
+
+**Objective:**
+
+Improve the overall appearance and usability of both administrator and user interfaces.
+
+The redesign focused on:
+- Professional and clean visual design.
+- Improved dashboard layouts.
+- Better navigation and usability.
+- More consistent components.
+- Improved user experience.
+- Maintaining the existing application functionality.
+
+---
+
+## Phase 4 — December 13: UI Refinements and Authentication Page Enhancements
+
+### Prompt 08 — Remove Empty Frontend Files
+
+**Date:** December 13, 2026
+
+**Prompt:**
+
+"in the frontend folder there are unnecessary files that have no content and no code ata all remove the files that have no content or lost them"
+
+**Objective:**
+
+Inspect the frontend folder and remove unnecessary files that contain no code or content, while preserving files required by the application.
+
+### Prompt 09 — Cursor-Interactive Toys on Authentication Pages
+
+**Date:** December 13, 2026
+
+**Prompt:**
+
+"in the login and register page in large devices which has a lot of space aside i need to develop a curser moving small small toys should be there those eyes have to move implement this functionality in these pages only in the ui part"
+
+**Objective:**
+
+Add interactive decorative elements to the login and registration pages.
+
+Requirements:
+- Display small toy-like characters in the available side space on large screens.
+- Make their eyes follow cursor movement.
+- Restrict the feature to login and registration pages.
+- Keep the implementation within the UI layer.
+- Preserve existing authentication functionality.
+
+### Prompt 10 — Ticket-Shaped Interactive Characters
+
+**Date:** December 13, 2026
+
+**Prompt:**
+
+"make one thing that all the toys should come at one side … make them a rectangle shape from top to bottom with lesser width and 70% height … these things should look like tickets with eyes moving with the cirsor"
+
+**Objective:**
+
+Refine the interactive authentication-page characters.
+
+Requirements:
+- Position all characters on one side.
+- Arrange them vertically.
+- Use narrow rectangular ticket-like shapes.
+- Make the overall arrangement approximately 70% of the available height.
+- Keep the design visually similar to tickets.
+- Make the eyes follow cursor movement.
+
+### Prompt 11 — Detailed Authentication UI Redesign Brief
+
+**Date:** December 13, 2026
+
+**Reference:** Pasted text #1
+
+**Description:**
+
+A detailed authentication redesign brief was provided as an attached/pasted reference.
+
+The brief covered:
+- Responsive ticket-themed login and registration pages.
+- Interactive cursor-following ticket characters.
+- Eye movement based on cursor position.
+- Accessibility considerations.
+- Responsive behavior across screen sizes.
+- Preserving existing authentication functionality.
+- UI improvements without breaking the existing login and registration logic.
+
+**Note:** The original complete brief should be retained from the corresponding ChatGPT conversation or pasted-text reference if an exact transcript is required.
+
+### Prompt 12 — Event Hub Logo Visibility
+
+**Date:** December 13, 2026
+
+**Prompt:**
+
+"in event hub logo make the logo icon to visible"
+
+**Objective:**
+
+Improve the visibility of the icon in the Event Hub logo so that it is clearly recognizable in the application interface.
+
+---
+
+## Development Summary
+
+The prompts above represent the major stages of AI-assisted development:
+
+1. Authentication and authorization implementation.
+2. Backend event management.
+3. Continuation of existing development.
+4. Frontend and backend event integration.
+5. API connection debugging.
+6. Ticket booking functionality fixes.
+7. Admin and user dashboard redesign.
+8. Frontend cleanup.
+9. Interactive authentication UI.
+10. Ticket-inspired visual refinements.
+11. Responsive authentication redesign.
+12. Event Hub logo visibility improvement.
+
+**Important:** This document organizes the prompts and instructions supplied during development. It is not a complete ChatGPT conversation export. Original conversations and detailed reference briefs should be retained separately wherever the assessment requires unedited AI conversation records.

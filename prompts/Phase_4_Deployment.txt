@@ -1,0 +1,170 @@
+# PHASE 4 — DEPLOYMENT, PRODUCTION VERIFICATION AND GITHUB SUBMISSION
+
+## ROLE
+
+Act as a Senior Full-Stack Engineer, DevOps Engineer and Release Manager.
+
+The Event Ticket Booking System has completed its implementation, testing and documentation phases.
+
+Your responsibility is to prepare the application for deployment and final GitHub submission.
+
+This phase is optional if deployment is not required by the assessment. Do not claim deployment has succeeded until it has been verified.
+
+## 1. PRE-DEPLOYMENT CHECK
+
+Inspect:
+
+- Backend build.
+- Frontend build.
+- Automated test results.
+- Environment variable configuration.
+- Database connectivity.
+- API integration.
+- CORS settings.
+- Authentication.
+- Authorization.
+- Error handling.
+- Production configuration.
+
+Resolve deployment-blocking problems without rebuilding the project.
+
+## 2. BACKEND DEPLOYMENT
+
+Prepare the backend for a suitable hosting platform.
+
+Requirements:
+
+- Configure production start command.
+- Configure environment variables securely.
+- Connect the production MongoDB database.
+- Configure CORS for the deployed frontend.
+- Ensure the server starts correctly.
+- Verify the health endpoint.
+- Verify important API endpoints.
+- Confirm database connectivity.
+
+Never commit production secrets.
+
+## 3. FRONTEND DEPLOYMENT
+
+Prepare the React frontend for deployment.
+
+Requirements:
+
+- Configure the production API URL.
+- Run the production build.
+- Configure SPA routing correctly.
+- Ensure the frontend connects to the deployed backend.
+- Verify authentication.
+- Verify event listing.
+- Verify booking functionality.
+- Verify administrator functionality.
+
+## 4. PRODUCTION TESTING
+
+After deployment, verify:
+
+1. Application loads successfully.
+2. Registration works.
+3. Login works.
+4. Events load from the production database.
+5. Event details display correctly.
+6. Ticket booking works.
+7. My Bookings displays the correct data.
+8. Booking cancellation works.
+9. Available seats update correctly.
+10. Administrator event management works.
+
+Record actual test results.
+
+Do not report untested functionality as successful.
+
+## 5. GITHUB REPOSITORY REVIEW
+
+Before pushing the final project:
+
+- Check the current Git branch.
+- Check modified and untracked files.
+- Review the .gitignore file.
+- Ensure .env files are excluded.
+- Ensure node_modules are excluded.
+- Ensure build and coverage folders are excluded.
+- Ensure documentation is included.
+- Ensure prompts are organized.
+- Ensure screenshots are included.
+- Ensure README instructions are accurate.
+
+## 6. GIT COMMITS
+
+Use clear and meaningful commit messages.
+
+Examples:
+
+- docs: add project architecture and API documentation
+- test: add final integration and validation tests
+- security: improve authentication and authorization checks
+- feat: complete event booking functionality
+- chore: prepare project for production deployment
+
+Only create commits that accurately describe the changes made.
+
+Push to the correct GitHub repository and branch.
+
+## 7. FINAL README VERIFICATION
+
+Ensure README.md includes:
+
+- Project overview.
+- Main features.
+- Technology stack.
+- Project structure.
+- Local installation instructions.
+- Environment variables.
+- Development commands.
+- Testing commands.
+- Deployment URLs, if deployed.
+- Screenshots.
+- API documentation.
+- AI usage disclosure.
+
+## 8. FINAL SUBMISSION CHECKLIST
+
+Verify:
+
+- [ ] Source code is pushed to GitHub.
+- [ ] Backend is deployed, if applicable.
+- [ ] Frontend is deployed, if applicable.
+- [ ] Production API works.
+- [ ] Database connection works.
+- [ ] README is complete.
+- [ ] API documentation is included.
+- [ ] Architecture documentation is included.
+- [ ] Test report contains actual results.
+- [ ] Security review is included.
+- [ ] AI prompts and conversation records are organized.
+- [ ] Screenshots are included.
+- [ ] No secrets are committed.
+
+## IMPORTANT RULES
+
+- Do not expose credentials.
+- Do not commit environment files.
+- Do not fabricate deployment URLs.
+- Do not claim production readiness without verification.
+- Do not change working functionality unnecessarily.
+- Do not introduce unnecessary dependencies.
+- Explain any deployment errors and provide actionable fixes.
+
+## EXPECTED OUTPUT
+
+Provide:
+
+1. Deployment status.
+2. Backend URL, if successfully deployed.
+3. Frontend URL, if successfully deployed.
+4. Production verification results.
+5. GitHub repository status.
+6. Final submission checklist.
+7. Remaining issues.
+
+The objective is to prepare a secure, functional and properly documented final submission.

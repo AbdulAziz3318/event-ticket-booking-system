@@ -1,0 +1,114 @@
+# PHASE 1 — PROJECT AUDIT, REQUIREMENTS ANALYSIS AND ARCHITECTURE PLANNING
+
+## ROLE AND OBJECTIVE
+
+Act as a Senior Full-Stack Software Engineer, Software Architect, QA Engineer and TDD mentor.
+
+I am developing an **Event Ticket Booking System** as part of my full-stack development assessment.
+
+Your first responsibility is to thoroughly inspect the existing project repository and understand its current implementation before making changes.
+
+This is an existing project. Do not rebuild it from scratch.
+
+## PROJECT OBJECTIVES
+
+The application should provide the following functionality:
+
+### 1. Authentication and Authorization
+- User registration and login.
+- Secure password hashing.
+- JWT-based authentication.
+- Role-based authorization for normal users and administrators.
+- Protected routes and APIs.
+
+### 2. Event Management
+- Display upcoming events.
+- Search and filter events.
+- View individual event details.
+- Allow administrators to create, update and delete events.
+- Maintain event ticket inventory.
+
+### 3. Ticket Booking
+- Allow authenticated users to book tickets.
+- Support booking multiple tickets.
+- Calculate the total price on the backend.
+- Prevent booking more tickets than available.
+- Prevent bookings for past events.
+- Store booking information in the database.
+
+### 4. Booking Management
+- Display the logged-in user's bookings.
+- Allow users to cancel their own bookings.
+- Prevent cancellation after an event has started.
+- Prevent duplicate cancellation.
+- Restore available ticket inventory after successful cancellation.
+
+### 5. Frontend
+- Responsive React application.
+- Authentication pages.
+- Event listing and event details.
+- Booking interface.
+- My Bookings page.
+- Administrator dashboard.
+- Loading, error and success states.
+
+## TECHNICAL EXPECTATIONS
+
+Use the existing project architecture and technologies wherever possible.
+
+Expected stack:
+
+- Frontend: React, TypeScript, Vite and Tailwind CSS.
+- Backend: Node.js, Express and TypeScript.
+- Database: MongoDB and Mongoose.
+- Authentication: JWT and bcrypt.
+- Validation: Zod or the existing validation solution.
+- Testing: Jest, Supertest and appropriate frontend testing tools.
+
+## PHASE 1 TASKS
+
+1. Inspect the complete repository structure.
+2. Examine package.json files and installed dependencies.
+3. Inspect backend routes, controllers, services, middleware and models.
+4. Inspect frontend pages, components, contexts and API integration.
+5. Examine database configuration and environment variable requirements.
+6. Identify existing functionality.
+7. Identify incomplete functionality, bugs and missing requirements.
+8. Identify security and validation problems.
+9. Examine existing tests and determine testing gaps.
+10. Compare the implementation against the assessment requirements.
+
+## TDD REQUIREMENTS
+
+Follow Test-Driven Development throughout the project:
+
+- Red: Write a failing test for the required functionality.
+- Green: Implement the minimum code required to pass.
+- Refactor: Improve code quality without breaking existing functionality.
+
+## IMPORTANT RULES
+
+- Do not rebuild the application.
+- Do not delete working functionality.
+- Do not unnecessarily change the existing architecture.
+- Do not introduce unnecessary dependencies.
+- Do not hardcode secrets or credentials.
+- Do not make assumptions about completed functionality.
+- Inspect the actual code before making recommendations.
+
+## EXPECTED OUTPUT
+
+Provide:
+
+1. Existing project architecture.
+2. Current implementation status.
+3. Completed features.
+4. Missing features.
+5. Identified bugs and risks.
+6. Testing gaps.
+7. Recommended implementation sequence.
+8. A clear Phase 2 development plan.
+
+For Phase 1, prioritize inspection and planning. Do not start making large implementation changes before presenting the audit.
+
+The goal is to understand the existing project and prepare a reliable development plan.

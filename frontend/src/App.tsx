@@ -1,5 +1,5 @@
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
   BrowserRouter,
   Routes,
@@ -9,6 +9,8 @@ import {
   useNavigate
 } from "react-router-dom";
 import {
+  Eye,
+  EyeOff,
   ArrowRight,
   CalendarDays,
   Check,
@@ -41,7 +43,7 @@ function Navbar() {
   return (
     <header className="navbar">
       <Link to="/" className="brand">
-        <span className="brand-mark"><Ticket size={18} /></span>
+        <span className="brand-mark"><Ticket size={20} strokeWidth={2.5} /></span>
         <span>EventHub</span>
       </Link>
       <nav>
@@ -68,12 +70,126 @@ function Navbar() {
   );
 }
 
+function AuthToys() {
+  const toysRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const pointerQuery = window.matchMedia(
+      "(min-width: 1000px) and (hover: hover) and (pointer: fine)",
+    );
+    if (!toysRef.current) return;
+
+    let pointerX = 0;
+    let pointerY = 0;
+    let frame = 0;
+
+    const updateEyes = () => {
+      frame = 0;
+      const toys = toysRef.current;
+      if (!toys) return;
+
+      const pointerOffsetX = (pointerX / window.innerWidth - 0.5) * 2;
+      const pointerOffsetY = (pointerY / window.innerHeight - 0.5) * 2;
+      toys.querySelectorAll<HTMLElement>(".auth-toy").forEach((ticket, index) => {
+        const depth = 2 + (index % 3) * 1.5;
+        ticket.style.setProperty("--parallax-x", `${pointerOffsetX * depth}px`);
+        ticket.style.setProperty("--parallax-y", `${pointerOffsetY * depth}px`);
+      });
+
+      toys.querySelectorAll<HTMLElement>(".auth-toy-eye").forEach(eye => {
+        const bounds = eye.getBoundingClientRect();
+        const deltaX = pointerX - (bounds.left + bounds.width / 2);
+        const deltaY = pointerY - (bounds.top + bounds.height / 2);
+        const distance = Math.hypot(deltaX, deltaY);
+        const movement = Math.min(distance / 120, 1) * 3;
+
+        eye.style.setProperty("--look-x", `${distance ? (deltaX / distance) * movement : 0}px`);
+        eye.style.setProperty("--look-y", `${distance ? (deltaY / distance) * movement : 0}px`);
+      });
+    };
+
+    const handlePointerMove = (event: PointerEvent) => {
+      pointerX = event.clientX;
+      pointerY = event.clientY;
+      if (!frame) frame = window.requestAnimationFrame(updateEyes);
+    };
+
+    const handlePointerLeave = () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      frame = 0;
+      toysRef.current?.querySelectorAll<HTMLElement>(".auth-toy").forEach(ticket => {
+        ticket.style.setProperty("--parallax-x", "0px");
+        ticket.style.setProperty("--parallax-y", "0px");
+      });
+      toysRef.current?.querySelectorAll<HTMLElement>(".auth-toy-eye").forEach(eye => {
+        eye.style.setProperty("--look-x", "0px");
+        eye.style.setProperty("--look-y", "0px");
+      });
+    };
+
+    const syncPointerListener = () => {
+      if (pointerQuery.matches) {
+        window.addEventListener("pointermove", handlePointerMove, { passive: true });
+        window.addEventListener("pointerleave", handlePointerLeave);
+      } else {
+        window.removeEventListener("pointermove", handlePointerMove);
+        window.removeEventListener("pointerleave", handlePointerLeave);
+        if (frame) window.cancelAnimationFrame(frame);
+        frame = 0;
+      }
+    };
+
+    syncPointerListener();
+    pointerQuery.addEventListener("change", syncPointerListener);
+    return () => {
+      window.removeEventListener("pointermove", handlePointerMove);
+      window.removeEventListener("pointerleave", handlePointerLeave);
+      pointerQuery.removeEventListener("change", syncPointerListener);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  const tickets = [
+    { style: "mint", event: "LIVE MUSIC", city: "Chennai", date: "Dec 22 · 7 PM", seat: "A 042" },
+    { style: "peach", event: "TECH SUMMIT", city: "Bangalore", date: "Jan 12 · 10 AM", seat: "B 108" },
+    { style: "gold", event: "NIGHT OUT", city: "Hyderabad", date: "Jan 18 · 8 PM", seat: "C 016" },
+    { style: "coral", event: "CREATIVE FEST", city: "Chennai", date: "Feb 05 · 5 PM", seat: "D 023" },
+    { style: "sage", event: "STARTUP MEETUP", city: "Bangalore", date: "Feb 15 · 11 AM", seat: "E 057" },
+  ];
+
+  return (
+    <div className="auth-toys" ref={toysRef} aria-hidden="true">
+      {tickets.map(ticket => (
+        <div className={`auth-toy auth-toy--${ticket.style}`} key={ticket.style}>
+          <div className="auth-toy-body">
+            <div className="auth-ticket-heading">
+              <Ticket size={14} strokeWidth={2.2} />
+              <span>EVENTHUB</span>
+            </div>
+            <div className="auth-ticket-eyes">
+              <span className="auth-toy-eye"><span className="auth-toy-pupil" /></span>
+              <span className="auth-toy-eye"><span className="auth-toy-pupil" /></span>
+            </div>
+            <span className="auth-ticket-event">{ticket.event}</span>
+            <span className="auth-ticket-location">{ticket.city}</span>
+            <span className="auth-ticket-date">{ticket.date}</span>
+            <span className="auth-ticket-perforation" />
+            <span className="auth-ticket-seat">ADMIT · {ticket.seat}</span>
+            <span className="auth-ticket-barcode" />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function AuthPage({ mode }: { mode: "login" | "register" }) {
   const { login, register, user } = useAuth();
   const navigate = useNavigate();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -102,32 +218,43 @@ function AuthPage({ mode }: { mode: "login" | "register" }) {
 
   return (
     <main className="auth-layout">
+      <AuthToys />
       <form className="auth-card" onSubmit={submit}>
         <div className="auth-icon"><Ticket size={26} /></div>
         <p className="eyebrow">EVENTHUB ACCOUNT</p>
-        <h1>{mode === "login" ? "Welcome back" : "Create your account"}</h1>
+        <h1>{mode === "login" ? "Welcome back!" : "Create your account"}</h1>
         <p className="muted">
-          {mode === "login" ? "Sign in to discover and book events." : "Join us and find your next experience."}
+          {mode === "login" ? "Your next experience is waiting for you." : "Join us and find your next experience."}
         </p>
 
-        {error && <div className="alert">{error}</div>}
+        {error && <div className="alert" role="alert" aria-live="polite">{error}</div>}
 
         {mode === "register" && (
           <label>Full name
-            <input value={name} onChange={e => setName(e.target.value)} required minLength={2} maxLength={50} placeholder="Your name" />
+            <input value={name} onChange={e => setName(e.target.value)} required minLength={2} maxLength={50} placeholder="Your name" autoComplete="name" />
           </label>
         )}
 
         <label>Email address
-          <input type="email" value={email} onChange={e => setEmail(e.target.value)} required placeholder="you@example.com" />
+          <input type="email" value={email} onChange={e => setEmail(e.target.value)} required placeholder="you@example.com" autoComplete="email" />
         </label>
 
-        <label>Password
-          <input type="password" value={password} onChange={e => setPassword(e.target.value)} required minLength={mode === "register" ? 8 : 1} placeholder="Enter your password" />
-        </label>
+        <label htmlFor="auth-password">Password</label>
+          <div className="auth-password-field">
+            <input id="auth-password" type={showPassword ? "text" : "password"} value={password} onChange={e => setPassword(e.target.value)} required minLength={mode === "register" ? 8 : 1} placeholder="Enter your password" autoComplete={mode === "register" ? "new-password" : "current-password"} />
+            <button
+              className="auth-password-toggle"
+              type="button"
+              aria-label={showPassword ? "Hide password" : "Show password"}
+              aria-pressed={showPassword}
+              onClick={() => setShowPassword(visible => !visible)}
+            >
+              {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
+            </button>
+          </div>
 
         <button className="btn btn-primary full" disabled={loading}>
-          {loading ? "Please wait..." : mode === "login" ? "Sign In" : "Create Account"}
+          {loading ? (mode === "login" ? "Signing In..." : "Creating Account...") : mode === "login" ? "Sign In" : "Create Account"}
         </button>
 
         <p className="auth-switch">
